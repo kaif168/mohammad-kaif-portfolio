@@ -142,6 +142,30 @@ const renderTopLeftMockup = (project: ProjectItem) => {
           </p>
         </>
       );
+    case 'campusWeb':
+      return (
+        <>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] uppercase tracking-widest text-[#B600A8] font-semibold">
+              Shared Firebase Cloud
+            </span>
+            <Flame size={18} className="text-[#BE4C00]" />
+          </div>
+          <div className="flex flex-wrap gap-2 my-3">
+            {['Owner', 'College Admin', 'Teacher', 'Student'].map((role) => (
+              <span
+                key={role}
+                className="rounded-xl bg-[#0C0C0C]/80 border border-[#D7E2EA]/15 px-3 py-1.5 text-xs text-[#D7E2EA]"
+              >
+                {role}
+              </span>
+            ))}
+          </div>
+          <p className="text-xs text-[#D7E2EA]/60">
+            Synced with CampusSchedulerAI Android (`campusschedulerai-pro`)
+          </p>
+        </>
+      );
     case 'career':
       return (
         <>
@@ -352,6 +376,39 @@ const renderBottomLeftMockup = (project: ProjectItem) => {
             <ShieldCheck size={14} />
             <span>Firebase Auth &amp; Cloud Firestore</span>
           </div>
+        </>
+      );
+    case 'campusWeb':
+      return (
+        <>
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] uppercase tracking-widest text-[#7621B0] font-semibold">
+              Imports &amp; Exports
+            </span>
+            <FileCheck2 size={18} className="text-[#D7E2EA]/70" />
+          </div>
+          <div className="space-y-2 my-3">
+            {[
+              { label: 'SheetJS (xlsx)', detail: '.xlsx / .csv bulk import & export' },
+              { label: 'jsPDF Reports', detail: 'A4 Landscape timetables & audits' },
+              { label: 'Firebase SDK v10', detail: 'Real-time Firestore academic sync' },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center justify-between rounded-xl bg-[#0C0C0C]/90 border border-[#D7E2EA]/10 px-3.5 py-2.5"
+              >
+                <span className="text-xs font-semibold text-[#D7E2EA]">
+                  {item.label}
+                </span>
+                <span className="text-[11px] text-[#D7E2EA]/60">
+                  {item.detail}
+                </span>
+              </div>
+            ))}
+          </div>
+          <span className="text-xs text-[#D7E2EA]/60">
+            React 18 · TypeScript · React Router v6 · Tailwind CSS
+          </span>
         </>
       );
     case 'career':
@@ -687,6 +744,63 @@ const renderRightMockup = (project: ProjectItem) => {
           </div>
         </div>
       );
+    case 'campusWeb':
+      return (
+        <div className="h-full flex flex-col justify-between gap-6">
+          <div className="flex items-center justify-between">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#D7E2EA]/80">
+              Unified Institutional Web Portal
+            </span>
+            <span className="text-[11px] px-3 py-1 rounded-full bg-[#0C0C0C] border border-[#D7E2EA]/20 text-[#D7E2EA]/80">
+              Firebase Hosting
+            </span>
+          </div>
+
+          <div className="rounded-3xl border border-[#D7E2EA]/20 bg-[#0C0C0C] overflow-hidden shadow-2xl my-auto">
+            <div className="flex items-center gap-2 px-4 py-3 bg-[#17171C] border-b border-[#D7E2EA]/10">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#BE4C00]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#B600A8]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#7621B0]" />
+              <span className="ml-3 text-[11px] text-[#D7E2EA]/50 font-mono truncate">
+                campusschedulerai-pro.web.app
+              </span>
+            </div>
+            <div className="p-5 sm:p-6 space-y-4">
+              <div>
+                <p className="text-xs uppercase tracking-widest text-[#B600A8] font-semibold">
+                  Cross-Platform Academic Sync
+                </p>
+                <h4 className="text-lg font-bold text-[#D7E2EA] mt-1">
+                  Timetable Web Dashboard &amp; Export Suite
+                </h4>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-2xl bg-[#141419] border border-[#D7E2EA]/10 p-3.5">
+                  <p className="text-xs font-semibold text-[#D7E2EA]">
+                    Excel &amp; CSV Sync
+                  </p>
+                  <p className="text-[11px] text-[#D7E2EA]/60 mt-1">
+                    2-sheet Excel exports &amp; bulk data import via SheetJS
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-[#141419] border border-[#D7E2EA]/10 p-3.5">
+                  <p className="text-xs font-semibold text-[#D7E2EA]">
+                    A4 PDF Timetables
+                  </p>
+                  <p className="text-[11px] text-[#D7E2EA]/60 mt-1">
+                    Landscape timetable &amp; audit PDF generation via jsPDF
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-[#D7E2EA]/60 pt-3 border-t border-[#D7E2EA]/10">
+            <span>Shared Cloud Firestore</span>
+            <span>campusschedulerai-pro.web.app</span>
+          </div>
+        </div>
+      );
     case 'career':
       return (
         <div className="h-full flex flex-col justify-between gap-6">
@@ -901,6 +1015,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#B600A8]/60 bg-[#B600A8]/15 text-[#D7E2EA] px-5 py-2.5 text-xs sm:text-sm uppercase tracking-widest hover:bg-[#B600A8]/30 transition-colors"
+              >
+                Live Site
+                <ExternalLink size={14} />
+              </a>
+            )}
             {project.githubUrl && (
               <a
                 href={project.githubUrl}

@@ -105,17 +105,30 @@ export const ProjectsSection: React.FC = () => {
               </div>
             </div>
 
-            {selectedProject.githubUrl && (
-              <div className="mt-7 pt-5 border-t border-[#D7E2EA]/10 flex justify-end">
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] px-6 py-2.5 text-xs sm:text-sm font-medium uppercase tracking-widest hover:bg-[#D7E2EA]/10 transition-colors"
-                >
-                  Visit GitHub Profile
-                  <ExternalLink size={15} />
-                </a>
+            {(selectedProject.liveUrl || selectedProject.githubUrl) && (
+              <div className="mt-7 pt-5 border-t border-[#D7E2EA]/10 flex flex-wrap justify-end gap-3">
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#B600A8]/20 border-2 border-[#B600A8] text-[#D7E2EA] px-6 py-2.5 text-xs sm:text-sm font-medium uppercase tracking-widest hover:bg-[#B600A8]/35 transition-colors"
+                  >
+                    Open Live Site
+                    <ExternalLink size={15} />
+                  </a>
+                )}
+                {selectedProject.githubUrl && (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] px-6 py-2.5 text-xs sm:text-sm font-medium uppercase tracking-widest hover:bg-[#D7E2EA]/10 transition-colors"
+                  >
+                    View on GitHub
+                    <ExternalLink size={15} />
+                  </a>
+                )}
               </div>
             )}
           </div>

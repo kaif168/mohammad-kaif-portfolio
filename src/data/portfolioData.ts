@@ -39,8 +39,10 @@ export interface ProjectItem {
   features: string[];
   techStack: string[];
   githubUrl?: string;
+  liveUrl?: string;
   mockupType:
     | 'campus'
+    | 'campusWeb'
     | 'bigdata'
     | 'resume'
     | 'health'
@@ -281,8 +283,38 @@ export const PROJECTS: ProjectItem[] = [
     mockupType: 'bigdata',
   },
   {
-    id: 'smart-resume-analyzer',
+    id: 'campus-scheduler-ai-web',
     number: '02',
+    title: 'CampusSchedulerAI-Web',
+    category: 'Institutional Web Platform',
+    status: 'Live',
+    description:
+      'Unified institutional web platform extending the CampusSchedulerAI Android app, sharing the same Firebase Auth, role permissions (Owner, Admin, Teacher, Student), and real-time Cloud Firestore academic data.',
+    features: [
+      'Shared Firebase Auth & Cloud Firestore Sync with Android App',
+      'Role-Based Portals (Official Owner, College Admin, Teacher, Student)',
+      'SheetJS (.xlsx / .csv) Bulk Import & 2-Sheet Excel Export',
+      'Automated A4 Landscape Timetable & Audit PDFs (jsPDF)',
+      'React Router v6 Multi-Role Navigation & Responsive UI',
+      'Deployed Live on Firebase Hosting',
+    ],
+    techStack: [
+      'React 18',
+      'TypeScript',
+      'React Router v6',
+      'Tailwind CSS',
+      'Firebase v10',
+      'SheetJS (xlsx)',
+      'jsPDF',
+      'Vite 5',
+    ],
+    githubUrl: 'https://github.com/kaif168/CampusSchedulerAI-Web',
+    liveUrl: 'https://campusschedulerai-pro.web.app',
+    mockupType: 'campusWeb',
+  },
+  {
+    id: 'smart-resume-analyzer',
+    number: '03',
     title: 'Smart Resume Analyzer',
     category: 'Full-Stack SaaS Web Application',
     status: 'Completed',
@@ -310,7 +342,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'ai-health-check',
-    number: '03',
+    number: '04',
     title: 'AI Health Check – AI Symptom Assistant',
     category: 'Full-Stack AI & LLM Application',
     status: 'Completed',
@@ -337,7 +369,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'campus-scheduler-ai',
-    number: '04',
+    number: '05',
     title: 'CampusSchedulerAI',
     category: 'AI-Based Android Application',
     status: 'Completed',
@@ -364,7 +396,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'career-camps',
-    number: '05',
+    number: '06',
     title: 'Career Camps – College & Exam Info System',
     category: 'Database-Driven Python System',
     status: 'Completed',
@@ -383,10 +415,10 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'interactive-developer-portfolio',
-    number: '06',
+    number: '07',
     title: 'Interactive Developer Portfolio',
     category: 'Frontend Engineering & Motion UI',
-    status: 'Completed',
+    status: 'Live',
     description:
       'A high-performance developer portfolio featuring modular sections, dynamic project showcases, physics-based micro-interactions, and a sticky stacking-card scroll architecture.',
     features: [
@@ -405,11 +437,12 @@ export const PROJECTS: ProjectItem[] = [
       'Lucide React',
     ],
     githubUrl: 'https://github.com/kaif168/mohammad-kaif-portfolio',
+    liveUrl: 'https://kaif168.github.io/mohammad-kaif-portfolio/',
     mockupType: 'portfolio',
   },
   {
     id: 'smart-agriculture-system',
-    number: '07',
+    number: '08',
     title: 'Smart Agriculture System',
     category: 'Internet of Things',
     status: 'Completed',
