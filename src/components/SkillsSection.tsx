@@ -1,6 +1,6 @@
 import React from 'react';
 import { Code2, Cpu, Globe, Wrench } from 'lucide-react';
-import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { CORE_STRENGTHS, SKILL_CATEGORIES } from '../data/portfolioData';
 import { FadeIn } from './FadeIn';
 
 const CATEGORY_ICONS = [Code2, Globe, Cpu, Wrench];
@@ -65,6 +65,24 @@ export const SkillsSection: React.FC = () => {
             );
           })}
         </div>
+
+        <FadeIn delay={0.3} y={24} className="mt-10 sm:mt-12">
+          <div className="rounded-[28px] border border-[#D7E2EA]/15 bg-[#121216] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#BBCCD7] font-semibold shrink-0">
+              Core Strengths
+            </span>
+            <div className="flex flex-wrap gap-2.5">
+              {CORE_STRENGTHS.map((strength) => (
+                <span
+                  key={strength}
+                  className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#0C0C0C] text-[#D7E2EA] border border-[#B600A8]/35"
+                >
+                  {strength}
+                </span>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

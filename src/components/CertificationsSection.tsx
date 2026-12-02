@@ -45,7 +45,7 @@ export const CertificationsSection: React.FC = () => {
                       <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs uppercase tracking-widest border border-[#D7E2EA]/25 text-[#BBCCD7]">
                         {cert.title.includes('Ethical') ? (
                           <Shield size={13} />
-                        ) : cert.title.includes('Continuous') ? (
+                        ) : cert.title.includes('Skill') || cert.title.includes('Continuous') ? (
                           <Sparkles size={13} />
                         ) : (
                           <Award size={13} />

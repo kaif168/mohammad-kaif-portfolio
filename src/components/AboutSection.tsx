@@ -1,6 +1,6 @@
 import React from 'react';
 import { GraduationCap } from 'lucide-react';
-import { ABOUT_BIO, EDUCATION } from '../data/portfolioData';
+import { ABOUT_BIO, EDUCATION_HISTORY } from '../data/portfolioData';
 import { FadeIn } from './FadeIn';
 import { AnimatedText } from './AnimatedText';
 import { ContactButton } from './ContactButton';
@@ -69,37 +69,45 @@ export const AboutSection: React.FC = () => {
           />
         </div>
 
-        <FadeIn delay={0.15} y={24} className="mt-12 sm:mt-14 w-full max-w-xl">
-          <div className="relative rounded-3xl border border-[#D7E2EA]/20 bg-[#121216]/90 backdrop-blur-md p-6 sm:p-8 text-left shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div className="flex items-center gap-3">
-                <div className="p-2.5 rounded-2xl bg-gradient-to-br from-[#B600A8]/30 to-[#7621B0]/30 border border-[#D7E2EA]/15 text-[#D7E2EA]">
-                  <GraduationCap size={22} />
+        <FadeIn delay={0.15} y={24} className="mt-12 sm:mt-14 w-full max-w-4xl">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 text-left">
+            {EDUCATION_HISTORY.map((edu) => (
+              <div
+                key={edu.institution}
+                className={`relative rounded-3xl border bg-[#121216]/90 backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between shadow-[0_20px_60px_rgba(0,0,0,0.6)] ${
+                  edu.isCurrent
+                    ? 'border-[#B600A8]/50'
+                    : 'border-[#D7E2EA]/20'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="p-2 rounded-xl bg-gradient-to-br from-[#B600A8]/30 to-[#7621B0]/30 border border-[#D7E2EA]/15 text-[#D7E2EA]">
+                      <GraduationCap size={18} />
+                    </div>
+                    <span className="px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider border border-[#D7E2EA]/25 text-[#D7E2EA]">
+                      {edu.duration}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-4 text-base sm:text-lg font-semibold text-[#D7E2EA] leading-snug">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-[#D7E2EA]/75 font-light">
+                    {edu.institution}
+                  </p>
                 </div>
-                <span className="text-xs uppercase tracking-[0.2em] text-[#BBCCD7] font-semibold">
-                  Education
-                </span>
+
+                <div className="mt-5 pt-3 border-t border-[#D7E2EA]/10 flex items-center justify-between gap-2">
+                  <span className="text-[11px] uppercase tracking-wider text-[#D7E2EA]/60">
+                    {edu.scoreLabel}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#D7E2EA] tracking-wide shrink-0">
+                    {edu.scoreValue}
+                  </span>
+                </div>
               </div>
-              <span className="px-3.5 py-1 rounded-full text-xs font-medium uppercase tracking-wider border border-[#D7E2EA]/25 text-[#D7E2EA]">
-                {EDUCATION.duration}
-              </span>
-            </div>
-
-            <h3 className="mt-4 text-lg sm:text-xl font-semibold text-[#D7E2EA] leading-snug">
-              {EDUCATION.degree}
-            </h3>
-            <p className="mt-1 text-sm sm:text-base text-[#D7E2EA]/75 font-light">
-              {EDUCATION.institution}
-            </p>
-
-            <div className="mt-5 pt-4 border-t border-[#D7E2EA]/10 flex items-center justify-between">
-              <span className="text-xs uppercase tracking-widest text-[#D7E2EA]/60">
-                Academic Standing
-              </span>
-              <span className="text-sm sm:text-base font-bold text-[#D7E2EA] tracking-wide">
-                CGPA: {EDUCATION.cgpa}
-              </span>
-            </div>
+            ))}
           </div>
         </FadeIn>
 

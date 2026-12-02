@@ -108,8 +108,8 @@ export const HeroSection: React.FC = () => {
       <div className="relative z-30 w-full px-6 md:px-10 pb-6 sm:pb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
         <FadeIn delay={0.35} y={20} className="max-w-[280px] sm:max-w-[300px] md:max-w-[340px]">
           <p className="text-[#D7E2EA]/80 text-xs sm:text-sm font-light leading-relaxed mb-1.5">
-            A Computer Science Engineering student passionate about AI, software
-            development, Android applications, and innovative technology.
+            A Computer Science Engineering student building full-stack SaaS
+            platforms, AI/LLM systems, Big Data labs, and Android apps.
           </p>
           <p
             className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug"
